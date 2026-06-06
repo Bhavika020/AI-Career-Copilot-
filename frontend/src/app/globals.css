@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+/* ===================================================================
+   AI Career Copilot — Design System
+   =================================================================== */
+
+@theme {
+  --color-bg-primary: #0A0E1A;
+  --color-bg-secondary: #111827;
+  --color-bg-tertiary: #1A2236;
+  --color-bg-elevated: #1E293B;
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  --color-border: #1E293B;
+  --color-border-subtle: #162032;
+  --color-accent: #14B8A6;
+  --color-accent-hover: #0D9488;
+  --color-accent-glow: rgba(20, 184, 166, 0.15);
+  --color-accent-muted: rgba(20, 184, 166, 0.08);
+  --color-success: #10B981;
+  --color-success-muted: rgba(16, 185, 129, 0.12);
+  --color-warning: #F59E0B;
+  --color-warning-muted: rgba(245, 158, 11, 0.12);
+  --color-error: #EF4444;
+  --color-error-muted: rgba(239, 68, 68, 0.12);
+  --color-info: #3B82F6;
+  --color-info-muted: rgba(59, 130, 246, 0.12);
+}
+
+/* ─── Base ─── */
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--color-bg-elevated); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* ─── Typography ─── */
+.text-display { font-weight: 700; letter-spacing: -0.02em; }
+.text-heading { font-weight: 600; letter-spacing: -0.01em; }
+.text-subheading { font-weight: 500; }
+.text-mono { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.8125rem; }
+
+/* ─── Gradient Text ─── */
+.gradient-text {
+  background: linear-gradient(135deg, #14B8A6, #3B82F6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glass Card ─── */
+.glass-card {
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.85), rgba(26, 34, 54, 0.65));
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+.glass-card-hover { transition: all 250ms ease; }
+.glass-card-hover:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 4px 32px rgba(20, 184, 166, 0.18);
+  transform: translateY(-3px);
+}
+
+/* ─── Premium Button ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #14B8A6, #0EA5E9);
+  color: #0A0E1A;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 250ms ease;
+  box-shadow: 0 0 24px rgba(20, 184, 166, 0.25), 0 4px 12px rgba(0,0,0,0.3);
+  text-decoration: none;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(20, 184, 166, 0.4), 0 8px 24px rgba(0,0,0,0.4);
+}
+.btn-primary:disabled {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  box-shadow: none;
+  border: 1px solid var(--color-border);
+}
+.btn-primary:disabled:hover { transform: none; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  font-size: 1rem;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: all 250ms ease;
+  text-decoration: none;
+}
+.btn-secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text-primary);
+  background: rgba(20, 184, 166, 0.05);
+}
+
+/* ─── Animated Score Ring ─── */
+@keyframes score-ring-fill { from { stroke-dashoffset: 283; } }
+.score-ring { animation: score-ring-fill 1.5s ease-out forwards; }
+
+/* ─── Glow Pulse ─── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(20, 184, 166, 0.2), 0 4px 12px rgba(0,0,0,0.3); }
+  50% { box-shadow: 0 0 40px rgba(20, 184, 166, 0.4), 0 8px 24px rgba(0,0,0,0.3); }
+}
+.glow-pulse { animation: glow-pulse 2.5s ease-in-out infinite; }
+
+/* ─── Skill Chips ─── */
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: 1px solid;
+  transition: all 150ms ease;
+}
+.skill-chip-match {
+  background: var(--color-success-muted);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: var(--color-success);
+}
+.skill-chip-missing {
+  background: var(--color-error-muted);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--color-error);
+}
+
+/* ─── Background Grid ─── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(20, 184, 166, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 184, 166, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ─── Badge ─── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* ─── Navbar Glass ─── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 64px;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+  background: rgba(10, 14, 26, 0.85);
+  backdrop-filter: blur(20px);
+}
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ─── Section containers ─── */
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+.section-narrow {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
